@@ -6,20 +6,12 @@ namespace OnlainShop.Controllers
 {
     public class HomeController : Controller
     {
-        public IActionResult Index()
+        public String Index()
         {
-            return View();
-        }
-
-        public IActionResult Privacy()
-        {
-            return View();
-        }
-
-        [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
-        public IActionResult Error()
-        {
-            return View(new ErrorViewModel { RequestId = Activity.Current?.Id ?? HttpContext.TraceIdentifier });
+            string products;
+            foreach (var line in ProductsRepos.Products)
+                products += line + "\n";
+            return products;
         }
     }
 }
