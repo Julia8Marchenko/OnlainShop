@@ -1,0 +1,29 @@
+﻿@using OnlainShop.Models.Entities
+@model List<Product>
+
+
+<!-- КАТАЛОГ -->
+<div class="catalog-container">
+    <h1 class="catalog-title">Наш каталог</h1>
+
+    <div class="products-grid">
+        <!-- Товар 1 -->
+        @foreach (var Product in Model)
+        {
+            <div class="product-card">
+                <div class="product-image">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" href ="@Product.Image">
+                       
+                    </svg>
+                </div>
+                <div class="product-info">
+                    <h3 class="product-name">@Product.Name</h3>
+                    <p class="product-description">@Product.Description</p>
+                    <div class="product-price">@Product.Prise ₽</div>
+                    <a href="https://localhost:7165/Product/AddtoBasket?id=0&idprod=@Product.Id" class="product-btn">В корзину</a>
+                </div>
+            </div>
+
+        }
+    </div>
+</div>
