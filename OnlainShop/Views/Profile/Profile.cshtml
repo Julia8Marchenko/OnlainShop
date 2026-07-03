@@ -1,0 +1,321 @@
+﻿@using OnlainShop.Models.Entities
+@Model User
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Профиль — Маркет</title>
+    <link rel="stylesheet" href="~/css/User.css">
+</head>
+<body>
+
+    <div class="profile-wrapper">
+        <div class="profile-container">
+
+            <!-- Боковая навигация -->
+            <aside class="profile-sidebar">
+                <div class="sidebar-user">
+                    <div class="user-avatar">
+                        @if (!string.IsNullOrEmpty(Model.FirstName) && !string.IsNullOrEmpty(Model.LastName))
+                        {
+                            <span>@Model.FirstName[0]@Model.LastName[0]</span>
+                        }
+                        else if (!string.IsNullOrEmpty(Model.UserName))
+                        {
+                            <span>@Model.UserName[0]</span>
+                        }
+                        else
+                        {
+                            <span>👤</span>
+                        }
+                    </div>
+                    <div class="user-info">
+                        <div class="user-name">@Model.UserName</div>
+                        <div class="user-email">@Model.Email</div>
+                    </div>
+                </div>
+
+                <nav class="sidebar-nav">
+                    <a href="#" class="nav-item active">
+                        <i class="fas fa-user"></i>
+                        <span>Личные данные</span>
+                    </a>
+                    <a href="#" class="nav-item">
+                        <i class="fas fa-shopping-bag"></i>
+                        <span>Мои заказы</span>
+                        <span class="nav-badge">3</span>
+                    </a>
+                    <a href="#" class="nav-item">
+                        <i class="fas fa-heart"></i>
+                        <span>Избранное</span>
+                        <span class="nav-badge">12</span>
+                    </a>
+                    <a href="#" class="nav-item">
+                        <i class="fas fa-tag"></i>
+                        <span>Скидки и купоны</span>
+                    </a>
+                    <a href="#" class="nav-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>Адреса доставки</span>
+                    </a>
+                    <a href="#" class="nav-item">
+                        <i class="fas fa-credit-card"></i>
+                        <span>Способы оплаты</span>
+                    </a>
+                    <a href="#" class="nav-item">
+                        <i class="fas fa-bell"></i>
+                        <span>Уведомления</span>
+                        <span class="nav-badge">5</span>
+                    </a>
+                    <a href="#" class="nav-item logout">
+                        <i class="fas fa-sign-out-alt"></i>
+                        <span>Выйти</span>
+                    </a>
+                </nav>
+            </aside>
+
+            <!-- Основной контент -->
+            <main class="profile-main">
+
+                <!-- Заголовок -->
+                <div class="profile-header">
+                    <div>
+                        <h1 class="profile-title">Личные данные</h1>
+                        <p class="profile-subtitle">Управляйте своей учетной записью</p>
+                    </div>
+                    <div class="profile-badge">
+                        <i class="fas fa-shield-alt"></i>
+                        <span>@Model.Role</span>
+                    </div>
+                </div>
+
+                <!-- Сообщения -->
+                @if (TempData["SuccessMessage"] != null)
+                {
+                    <div class="alert alert-success">
+                        <i class="fas fa-check-circle"></i>
+                        <span>@TempData["SuccessMessage"]</span>
+                    </div>
+                }
+
+                @if (!ViewData.ModelState.IsValid && ViewData.ModelState.ErrorCount > 0)
+                {
+                    <div class="alert alert-error">
+                        <i class="fas fa-exclamation-circle"></i>
+                        <ul>
+                            @foreach (var error in ViewData.ModelState.Values.SelectMany(v => v.Errors))
+                            {
+                                <li>@error.ErrorMessage</li>
+                            }
+                        </ul>
+                    </div>
+                }
+
+                <!-- Форма профиля -->
+                <form asp-action="UpdateProfile" asp-controller="Profile" method="post" class="profile-form">
+                    @Html.AntiForgeryToken()
+
+                    <div class="profile-grid">
+
+                        <!-- Левая колонка -->
+                        <div class="profile-col">
+
+                            <!-- Имя пользователя -->
+                            <div class="form-group">
+                                <label  class="form-label">
+                                    <i class="fas fa-user"></i>
+                                    Имя пользователя
+                                </label>
+                                <input 
+                                       type="text"
+                                       class="form-input"
+                                       placeholder="Введите имя пользователя"
+                                       required />
+                                <span  class="validation-error"></span>
+                            </div>
+
+                            <!-- Email -->
+                            <div class="form-group">
+                                <label  class="form-label">
+                                    <i class="fas fa-envelope"></i>
+                                    Электронная почта
+                                </label>
+                                <input 
+                                       type="email"
+                                       class="form-input"
+                                       placeholder="example@mail.com"
+                                       required />
+                                <span  class="validation-error"></span>
+                            </div>
+
+                            <!-- Имя -->
+                            <div class="form-group">
+                                <label  class="form-label">
+                                    <i class="fas fa-user-tag"></i>
+                                    Имя
+                                </label>
+                                <input 
+                                       type="text"
+                                       class="form-input"
+                                       placeholder="Введите имя" />
+                                <span  class="validation-error"></span>
+                            </div>
+
+                            <!-- Фамилия -->
+                            <div class="form-group">
+                                <label  class="form-label">
+                                    <i class="fas fa-user-tag"></i>
+                                    Фамилия
+                                </label>
+                                <input 
+                                       type="text"
+                                       class="form-input"
+                                       placeholder="Введите фамилию" />
+                                <span  class="validation-error"></span>
+                            </div>
+
+                        </div>
+
+                        <!-- Правая колонка - Смена пароля -->
+                        <div class="profile-col">
+                            <div class="password-section">
+                                <h3 class="section-title">
+                                    <i class="fas fa-lock"></i>
+                                    Смена пароля
+                                </h3>
+                                <p class="section-hint">Оставьте поля пустыми, если не хотите менять пароль</p>
+
+                                <!-- Текущий пароль -->
+                                <div class="form-group">
+                                    <label  class="form-label">
+                                        <i class="fas fa-key"></i>
+                                        Текущий пароль
+                                    </label>
+                                    <input 
+                                           type="password"
+                                           class="form-input"
+                                           placeholder="Введите текущий пароль" />
+                                    <span  class="validation-error"></span>
+                                </div>
+
+                                <!-- Новый пароль -->
+                                <div class="form-group">
+                                    <label  class="form-label">
+                                        <i class="fas fa-lock"></i>
+                                        Новый пароль
+                                    </label>
+                                    <input 
+                                           type="password"
+                                           class="form-input"
+                                           placeholder="Минимум 6 символов" />
+                                    <span  class="validation-error"></span>
+                                </div>
+
+                                <!-- Подтверждение пароля -->
+                                <div class="form-group">
+                                    <label  class="form-label">
+                                        <i class="fas fa-check-double"></i>
+                                        Подтверждение пароля
+                                    </label>
+                                    <input 
+                                           type="password"
+                                           class="form-input"
+                                           placeholder="Повторите новый пароль" />
+                                    <span  class="validation-error"></span>
+                                </div>
+
+                                <!-- Требования к паролю -->
+                                <div class="password-requirements">
+                                    <div class="requirement-item">
+                                        <i class="fas fa-circle"></i>
+                                        <span>Минимум 6 символов</span>
+                                    </div>
+                                    <div class="requirement-item">
+                                        <i class="fas fa-circle"></i>
+                                        <span>Содержать буквы и цифры</span>
+                                    </div>
+                                    <div class="requirement-item">
+                                        <i class="fas fa-circle"></i>
+                                        <span>Содержать заглавную букву</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- Кнопки действий -->
+                    <div class="profile-actions">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-save"></i>
+                            Сохранить изменения
+                        </button>
+                        <button type="reset" class="btn btn-outline">
+                            <i class="fas fa-undo"></i>
+                            Сбросить
+                        </button>
+                    </div>
+
+                    <!-- Информация об аккаунте -->
+                    <div class="profile-info">
+                        <div class="info-item">
+                            <i class="fas fa-calendar-alt"></i>
+                            <span>Дата регистрации: <strong>@Model.CreatedAt.ToString("dd MMMM yyyy")</strong></span>
+                        </div>
+                        <div class="info-item">
+                            <i class="fas fa-id-badge"></i>
+                            <span>ID пользователя: <strong>@Model.Id</strong></span>
+                        </div>
+                    </div>
+
+                </form>
+
+                <!-- Статистика -->
+                <div class="profile-stats">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-shopping-bag"></i>
+                        </div>
+                        <div class="stat-info">
+                            <div class="stat-value">42</div>
+                            <div class="stat-label">Всего заказов</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <div class="stat-info">
+                            <div class="stat-value">4.8</div>
+                            <div class="stat-label">Средний рейтинг</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-gift"></i>
+                        </div>
+                        <div class="stat-info">
+                            <div class="stat-value">5</div>
+                            <div class="stat-label">Доступных купонов</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="stat-info">
+                            <div class="stat-value">3</div>
+                            <div class="stat-label">Заказов в пути</div>
+                        </div>
+                    </div>
+                </div>
+
+            </main>
+
+        </div>
+    </div>
+
+</body>
+</html>

@@ -416,3 +416,14 @@ body {
         color: #e67e22;
         font-weight: 600;
     }
+
+.empty-cart {
+    text-align: center;
+    padding: 60px 20px;
+    font-size: 20px;
+    color: #64748b;
+}
+
+    .empty-cart .btn {
+        margin-top: 20px;
+    }

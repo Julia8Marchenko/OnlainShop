@@ -1,0 +1,177 @@
+﻿@Model User
+   
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Вход — Маркет</title>
+    <link rel="stylesheet" href="~/css/Authorization.css">
+</head>
+<body>
+
+    <div class="auth-wrapper">
+        <div class="auth-container">
+
+            <!-- Левая часть - форма -->
+            <div class="auth-left">
+                <div class="auth-card">
+
+                    <!-- Логотип -->
+                    <div class="auth-logo">
+                        <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+                            <rect x="4" y="8" width="24" height="18" rx="3" fill="#1f3a6b" />
+                            <circle cx="12" cy="17" r="3" fill="#e67e22" />
+                            <circle cx="20" cy="17" r="3" fill="#e67e22" />
+                            <path d="M9 13L12 16L9 19" stroke="white" stroke-width="1.5" stroke-linecap="round" />
+                            <path d="M23 13L20 16L23 19" stroke="white" stroke-width="1.5" stroke-linecap="round" />
+                        </svg>
+                        <span>Маркет</span>
+                    </div>
+
+                    <!-- Заголовок -->
+                    <div class="auth-header">
+                        <h1 class="auth-title">Добро пожаловать</h1>
+                        <p class="auth-subtitle">Войдите в свой аккаунт, чтобы продолжить покупки</p>
+                    </div>
+
+                    <!-- Сообщения -->
+                    @if (TempData["SuccessMessage"] != null)
+                    {
+                        <div class="alert alert-success">
+                            <i class="fas fa-check-circle"></i>
+                            <span>@TempData["SuccessMessage"]</span>
+                        </div>
+                    }
+
+                    @if (!ViewData.ModelState.IsValid && ViewData.ModelState.ErrorCount > 0)
+                    {
+                        <div class="alert alert-error">
+                            <i class="fas fa-exclamation-circle"></i>
+                            <ul>
+                                @foreach (var error in ViewData.ModelState.Values.SelectMany(v => v.Errors))
+                                {
+                                    <li>@error.ErrorMessage</li>
+                                }
+                            </ul>
+                        </div>
+                    }
+
+                    <!-- Форма -->
+                    <form  class="auth-form">
+                        @Html.AntiForgeryToken()
+                        <input type="hidden" name="returnUrl" value="@ViewData["ReturnUrl"]" />
+
+                        <!-- Email -->
+                        <div class="form-group">
+                            <label  class="form-label">
+                                <i class="fas fa-envelope"></i>
+                                Электронная почта
+                            </label>
+                            <input 
+                                   type="email"
+                                   class="form-input"
+                                   placeholder="example@mail.com"
+                                   autocomplete="email"
+                                   required />
+                            <span  class="validation-error"></span>
+                        </div>
+
+                        <!-- Пароль -->
+                        <div class="form-group">
+                            <label  class="form-label">
+                                <i class="fas fa-lock"></i>
+                                Пароль
+                            </label>
+                            <input 
+                                   type="password"
+                                   class="form-input"
+                                   placeholder="Введите пароль"
+                                   autocomplete="current-password"
+                                   required />
+                            <span  class="validation-error"></span>
+                        </div>
+
+                        <!-- Опции -->
+                        <div class="form-options">
+                            <label class="checkbox-label">
+                                <input  type="checkbox" />
+                                <span class="checkmark"></span>
+                                Запомнить меня
+                            </label>
+                            <a href="#" class="forgot-link">Забыли пароль?</a>
+                        </div>
+
+                        <!-- Кнопка входа -->
+                        <button type="submit" class="btn btn-primary btn-block">
+                            <i class="fas fa-sign-in-alt"></i>
+                            Войти
+                        </button>
+
+                        <!-- Разделитель -->
+                        <div class="auth-divider">
+                            <span>или продолжить с</span>
+                        </div>
+
+                        <!-- Социальные кнопки -->
+                        <div class="social-buttons">
+                            <button type="button" class="btn-social">
+                                <i class="fab fa-google"></i>
+                                Google
+                            </button>
+                            <button type="button" class="btn-social">
+                                <i class="fab fa-yandex"></i>
+                                Яндекс
+                            </button>
+                            <button type="button" class="btn-social">
+                                <i class="fab fa-vk"></i>
+                                VK
+                            </button>
+                        </div>
+
+                        <!-- Регистрация -->
+                        <div class="auth-footer">
+                            <span>Нет аккаунта?</span>
+                            <a class="register-link" href="https://localhost:7165/Profile/index">
+                                Зарегистрироваться
+
+                                <i class="fas fa-arrow-right"></i>
+                            </a>
+                        </div>
+                    </form>
+
+                </div>
+            </div>
+
+            <!-- Правая часть - декоративная -->
+            <div class="auth-right">
+                <div class="auth-decoration">
+                    <div class="decoration-content">
+                        <div class="decoration-icon">
+                            <i class="fas fa-shopping-bag"></i>
+                        </div>
+                        <h2>Добро пожаловать в Маркет</h2>
+                        <p>Покупайте товары с удовольствием. Тысячи товаров по лучшим ценам.</p>
+                        <div class="decoration-features">
+                            <div class="feature-item">
+                                <i class="fas fa-truck"></i>
+                                <span>Бесплатная доставка</span>
+                            </div>
+                            <div class="feature-item">
+                                <i class="fas fa-shield-alt"></i>
+                                <span>Защита покупателя</span>
+                            </div>
+                            <div class="feature-item">
+                                <i class="fas fa-credit-card"></i>
+                                <span>Безопасная оплата</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+</body>
+</html>

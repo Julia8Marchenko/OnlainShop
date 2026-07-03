@@ -10,9 +10,12 @@
     <!-- Подключаем отдельный CSS-файл -->
     <link rel="stylesheet" href="~/css/Basket.css">
 </head>
+
+
 <body>
-    <div class="cart">
-        <!-- Заголовок корзины (без хедера, просто внутренний) -->
+
+ <div class="cart">
+        <!-- Заголовок корзины -->
         <div class="cart-title">
             🛒 Корзина
             <span>@Model.Count товара</span>
@@ -20,21 +23,13 @@
 
         <!-- Список карточек товаров -->
         <div class="cart-items">
-
-            
             @for (int i = 0; i < Model.Products.Count; i++)
             {
                 var product = Model.Products[i];
                 <div class="cart-item">
                     <div class="item-image">
-                        <!-- SVG-заглушка вместо картинки: стилизованный значок товара -->
-                        <svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="@product.Product.Image">
-                            <rect x="8" y="12" width="32" height="24" rx="4" fill="#A0B8D4" />
-                            <circle cx="20" cy="26" r="4" fill="#F0F4FA" />
-                            <circle cx="28" cy="26" r="4" fill="#F0F4FA" />
-                            <path d="M14 18L18 22L14 26" stroke="#F0F4FA" stroke-width="2" stroke-linecap="round" />
-                            <path d="M34 18L30 22L34 26" stroke="#F0F4FA" stroke-width="2" stroke-linecap="round" />
-                        </svg>
+                        <!-- Используем <img> для картинок -->
+                        <img src="@product.Product.Image" alt="@product.Product.Name" />
                     </div>
                     <div class="item-details">
                         <div class="item-name">@product.Product.Name</div>
@@ -42,18 +37,18 @@
                     </div>
                     <div class="item-actions">
                         <div class="item-quantity">
-                            <a href="https://localhost:7165/Basket/lover/@product.Product.Id" class="nav__link ">-</a>
+                            <!-- Убираем лишние классы -->
+                            <a href="https://localhost:7165/Basket/lover/@product.Product.Id">−</a>
                             <span>@product.Count</span>
-                            <a href="https://localhost:7165/Basket/Upper/@product.Product.Id" class="nav__link ">+</a>
+                            <a href="https://localhost:7165/Basket/Upper/@product.Product.Id">+</a>
                         </div>
-                        <a href="https://localhost:7165/Basket/delete/@i" class="nav__link nav__link--highlight">
-                            <span>🗑️ Удалить</span>
+                        <!-- Используем правильный класс remove-btn -->
+                        <a href="https://localhost:7165/Basket/delete/@i" class="remove-btn" role="button">
+                            🗑️ Удалить
                         </a>
                     </div>
                 </div>
             }
-
-
         </div>
 
         <!-- Итоговая стоимость и количество товаров -->
@@ -65,21 +60,26 @@
                 </div>
                 <div class="summary-item">
                     <span class="label">🧾 позиций</span>
-                    <span class="value" style="font-size: 18px;">!0!</span>
+                    <span class="value" style="font-size: 18px;">@Model.Price ₽</span>
                 </div>
             </div>
             <div class="summary-right">
                 <span class="label" style="font-size: 16px; font-weight: 450; color: #2d3f62;">Итого</span>
                 <span class="total-price">@Model.Price ₽</span>
-                <span class="total-items-badge">!0! шт.</span>
+                <span class="total-items-badge">@Model.Count шт.</span>
             </div>
         </div>
+
+        <!-- Глобальные кнопки -->
         <div class="cart-global-actions">
-            <button class="nav__link">💳 Купить</button>
-            <a href="https://localhost:7165/Basket/Clear?basketId=@Model.Id" class="nav__link">
-                <span>🧹 Очистить корзину</span>
+            <!-- Используем правильные классы btn -->
+            <button class="btn btn-primary">💳 Купить</button>
+            <a href="https://localhost:7165/Basket/Clear?basketId=@Model.Id" class="btn btn-outline">
+                🧹 Очистить корзину
             </a>
         </div>
     </div>
 </body>
+   
+
 </html>

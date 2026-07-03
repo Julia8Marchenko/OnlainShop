@@ -1,0 +1,693 @@
+﻿/* ============================================
+   AUTH.CSS — Стили страниц авторизации
+   В стиле основной корзины
+   ============================================ */
+
+/* ----- Базовые сбросы ----- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+    background: #f4f6fa;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+/* ----- Обёртка ----- */
+.auth-wrapper {
+    width: 100%;
+    max-width: 1100px;
+}
+
+/* ----- Контейнер ----- */
+.auth-container {
+    display: flex;
+    background: #ffffff;
+    border-radius: 28px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08), 0 6px 12px rgba(0, 0, 0, 0.05);
+    overflow: hidden;
+    min-height: 600px;
+}
+
+/* ----- Левая часть (форма) ----- */
+.auth-left {
+    flex: 1;
+    padding: 48px 44px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.auth-card {
+    width: 100%;
+    max-width: 420px;
+    margin: 0 auto;
+}
+
+/* ----- Логотип ----- */
+.auth-logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 22px;
+    font-weight: 600;
+    color: #0b1a33;
+    margin-bottom: 28px;
+}
+
+    .auth-logo svg {
+        flex-shrink: 0;
+    }
+
+    .auth-logo span {
+        letter-spacing: -0.3px;
+    }
+
+/* ----- Заголовок ----- */
+.auth-header {
+    margin-bottom: 28px;
+}
+
+.auth-title {
+    font-size: 26px;
+    font-weight: 600;
+    color: #0b1a33;
+    letter-spacing: -0.3px;
+    margin-bottom: 6px;
+}
+
+.auth-subtitle {
+    font-size: 15px;
+    color: #64748b;
+    font-weight: 400;
+}
+
+/* ----- Форма ----- */
+.auth-form {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+/* ----- Группа полей ----- */
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.form-label {
+    font-size: 14px;
+    font-weight: 500;
+    color: #1f3a6b;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+    .form-label i {
+        color: #64748b;
+        font-size: 14px;
+        width: 16px;
+    }
+
+/* ----- Инпуты ----- */
+.form-input {
+    width: 100%;
+    padding: 12px 16px;
+    font-size: 15px;
+    font-family: inherit;
+    border: 2px solid #eaedf2;
+    border-radius: 12px;
+    background: #f9fbfd;
+    color: #0b1a33;
+    transition: all 0.2s ease;
+    outline: none;
+}
+
+    .form-input:focus {
+        border-color: #1f3a6b;
+        background: #ffffff;
+        box-shadow: 0 0 0 4px rgba(31, 58, 107, 0.08);
+    }
+
+    .form-input::placeholder {
+        color: #94a3b8;
+    }
+
+    /* Валидация без JS */
+    .form-input:invalid:not(:placeholder-shown) {
+        border-color: #ef4444;
+        background: #fef2f2;
+    }
+
+    .form-input:valid:not(:placeholder-shown) {
+        border-color: #22c55e;
+        background: #f0fdf4;
+    }
+
+    .form-input:required {
+        border-right: 3px solid #1f3a6b;
+    }
+
+        .form-input:required:invalid:not(:placeholder-shown) {
+            border-right-color: #ef4444;
+        }
+
+        .form-input:required:valid:not(:placeholder-shown) {
+            border-right-color: #22c55e;
+        }
+
+/* ----- Сообщения об ошибках ----- */
+.validation-error {
+    font-size: 13px;
+    color: #ef4444;
+    display: block;
+    min-height: 20px;
+}
+
+.field-validation-error {
+    color: #ef4444;
+    font-size: 13px;
+}
+
+/* ----- Опции формы ----- */
+.form-options {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 2px 0 4px;
+}
+
+/* Кастомный чекбокс */
+.checkbox-label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+    color: #2d3f62;
+    cursor: pointer;
+    position: relative;
+    padding-left: 28px;
+    user-select: none;
+}
+
+    .checkbox-label input {
+        position: absolute;
+        opacity: 0;
+        cursor: pointer;
+        height: 0;
+        width: 0;
+    }
+
+.checkmark {
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    height: 18px;
+    width: 18px;
+    background: #f9fbfd;
+    border: 2px solid #dce3ed;
+    border-radius: 5px;
+    transition: all 0.2s ease;
+}
+
+.checkbox-label:hover input ~ .checkmark {
+    background: #eef2f7;
+    border-color: #bcc8da;
+}
+
+.checkbox-label input:checked ~ .checkmark {
+    background: #1f3a6b;
+    border-color: #1f3a6b;
+}
+
+.checkmark:after {
+    content: '';
+    position: absolute;
+    display: none;
+}
+
+.checkbox-label input:checked ~ .checkmark:after {
+    display: block;
+}
+
+.checkbox-label .checkmark:after {
+    left: 5px;
+    top: 2px;
+    width: 4px;
+    height: 8px;
+    border: solid white;
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+}
+
+.forgot-link {
+    font-size: 14px;
+    color: #1f3a6b;
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.2s;
+}
+
+    .forgot-link:hover {
+        color: #e67e22;
+        text-decoration: underline;
+    }
+
+/* ----- Кнопки ----- */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 12px 32px;
+    border-radius: 60px;
+    font-size: 16px;
+    font-weight: 600;
+    font-family: inherit;
+    border: none;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-decoration: none;
+}
+
+.btn-primary {
+    background: #1f3a6b;
+    color: white;
+    box-shadow: 0 6px 16px rgba(31, 58, 107, 0.20);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+    .btn-primary:hover {
+        background: #142c54;
+        transform: translateY(-2px);
+        box-shadow: 0 10px 24px rgba(31, 58, 107, 0.28);
+    }
+
+    .btn-primary:active {
+        transform: scale(0.97);
+        box-shadow: 0 4px 12px rgba(31, 58, 107, 0.18);
+    }
+
+.btn-block {
+    width: 100%;
+}
+
+/* ----- Разделитель ----- */
+.auth-divider {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    color: #94a3b8;
+    font-size: 13px;
+    margin: 2px 0;
+}
+
+    .auth-divider::before,
+    .auth-divider::after {
+        content: '';
+        flex: 1;
+        height: 1px;
+        background: #e2e8f0;
+    }
+
+/* ----- Социальные кнопки ----- */
+.social-buttons {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+}
+
+.btn-social {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 12px;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 500;
+    font-family: inherit;
+    border: 2px solid #eaedf2;
+    background: #f9fbfd;
+    color: #2d3f62;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+    .btn-social:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+        border-color: #bcc8da;
+        background: #f2f5fa;
+    }
+
+    .btn-social i {
+        font-size: 18px;
+    }
+
+    .btn-social:hover i.fa-google {
+        color: #ea4335;
+    }
+
+    .btn-social:hover i.fa-yandex {
+        color: #ff4e00;
+    }
+
+    .btn-social:hover i.fa-vk {
+        color: #2787f5;
+    }
+
+/* ----- Футер ----- */
+.auth-footer {
+    text-align: center;
+    font-size: 15px;
+    color: #64748b;
+    margin-top: 4px;
+    padding-top: 4px;
+}
+
+.register-link {
+    color: #1f3a6b;
+    font-weight: 600;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: color 0.2s;
+}
+
+    .register-link:hover {
+        color: #e67e22;
+    }
+
+        .register-link:hover i {
+            transform: translateX(4px);
+        }
+
+    .register-link i {
+        transition: transform 0.2s;
+    }
+
+/* ----- Alerts ----- */
+.alert {
+    padding: 12px 16px;
+    border-radius: 12px;
+    font-size: 14px;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 16px;
+    border: 1px solid transparent;
+}
+
+    .alert i {
+        font-size: 18px;
+        margin-top: 1px;
+        flex-shrink: 0;
+    }
+
+.alert-success {
+    background: #f0fdf4;
+    border-color: #bbf7d0;
+    color: #166534;
+}
+
+.alert-error {
+    background: #fef2f2;
+    border-color: #fecaca;
+    color: #991b1b;
+}
+
+    .alert-error ul {
+        margin: 0;
+        padding-left: 20px;
+    }
+
+/* ----- Правая часть (декоративная) ----- */
+.auth-right {
+    flex: 0 0 40%;
+    background: linear-gradient(135deg, #1f3a6b 0%, #142c54 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 48px 36px;
+    position: relative;
+    overflow: hidden;
+}
+
+    /* Декоративные элементы */
+    .auth-right::before {
+        content: '';
+        position: absolute;
+        top: -120px;
+        right: -120px;
+        width: 320px;
+        height: 320px;
+        background: rgba(255, 255, 255, 0.04);
+        border-radius: 50%;
+    }
+
+    .auth-right::after {
+        content: '';
+        position: absolute;
+        bottom: -100px;
+        left: -100px;
+        width: 280px;
+        height: 280px;
+        background: rgba(255, 255, 255, 0.04);
+        border-radius: 50%;
+    }
+
+.auth-decoration {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    color: #ffffff;
+}
+
+.decoration-icon {
+    font-size: 60px;
+    margin-bottom: 24px;
+    color: rgba(255, 255, 255, 0.9);
+}
+
+.decoration-content h2 {
+    font-size: 24px;
+    font-weight: 600;
+    margin-bottom: 12px;
+    letter-spacing: -0.3px;
+}
+
+.decoration-content p {
+    font-size: 15px;
+    opacity: 0.8;
+    line-height: 1.6;
+    margin-bottom: 30px;
+}
+
+.decoration-features {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.feature-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 14px;
+    opacity: 0.9;
+    justify-content: center;
+}
+
+    .feature-item i {
+        font-size: 20px;
+        color: #e67e22;
+    }
+
+/* ============================================
+   АДАПТИВНОСТЬ
+   ============================================ */
+
+/* Планшеты */
+@media (max-width: 992px) {
+    .auth-right {
+        display: none;
+    }
+
+    .auth-left {
+        padding: 40px 32px;
+    }
+
+    .auth-card {
+        max-width: 100%;
+    }
+}
+
+/* Мобильные */
+@media (max-width: 600px) {
+    .auth-wrapper {
+        padding: 0;
+    }
+
+    .auth-container {
+        border-radius: 20px;
+        min-height: auto;
+    }
+
+    .auth-left {
+        padding: 28px 20px;
+    }
+
+    .auth-title {
+        font-size: 22px;
+    }
+
+    .auth-logo {
+        font-size: 18px;
+        margin-bottom: 20px;
+    }
+
+        .auth-logo svg {
+            width: 28px;
+            height: 28px;
+        }
+
+    .social-buttons {
+        grid-template-columns: 1fr;
+        gap: 8px;
+    }
+
+    .form-options {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 8px;
+    }
+
+    .forgot-link {
+        text-align: right;
+    }
+
+    .btn {
+        padding: 11px 24px;
+        font-size: 15px;
+    }
+
+    .form-input {
+        padding: 11px 14px;
+        font-size: 14px;
+    }
+
+    .auth-divider {
+        font-size: 12px;
+    }
+
+    .alert {
+        font-size: 13px;
+        padding: 10px 14px;
+    }
+
+    .auth-header {
+        margin-bottom: 20px;
+    }
+
+    .auth-form {
+        gap: 14px;
+    }
+}
+
+/* Очень маленькие */
+@media (max-width: 380px) {
+    .auth-left {
+        padding: 20px 16px;
+    }
+
+    .auth-title {
+        font-size: 19px;
+    }
+
+    .auth-subtitle {
+        font-size: 13px;
+    }
+
+    .form-label {
+        font-size: 13px;
+    }
+
+    .btn {
+        font-size: 14px;
+        padding: 10px 18px;
+    }
+
+    .btn-social {
+        font-size: 13px;
+        padding: 8px 10px;
+    }
+}
+
+/* Высокие экраны */
+@media (min-height: 900px) {
+    .auth-container {
+        min-height: 700px;
+    }
+}
+
+/* ============================================
+   АНИМАЦИИ (CSS только)
+   ============================================ */
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(16px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.auth-card {
+    animation: fadeInUp 0.4s ease;
+}
+
+@keyframes pulse {
+    0%, 100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(0.97);
+    }
+}
+
+.btn-primary:active {
+    animation: pulse 0.15s ease;
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-6px);
+    }
+}
+
+.decoration-icon {
+    animation: float 3s ease-in-out infinite;
+}

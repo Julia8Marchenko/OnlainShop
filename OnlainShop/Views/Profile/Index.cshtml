@@ -1,0 +1,102 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Регистрация · Создать аккаунт</title>
+  <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="~/css/Profile.css">
+  
+</head>
+<body>
+
+<div class="register-wrapper">
+
+  <!-- заголовок -->
+  <div class="register-header">
+    <div class="logo-icon">
+      <i class="fas fa-user-plus"></i>
+    </div>
+    <h1>Создать аккаунт</h1>
+    <p>Заполните поля для регистрации</p>
+  </div>
+
+  <!-- соц. кнопки (ссылки) -->
+  <div class="social-login">
+    <a href="#" class="google"><i class="fab fa-google"></i> Google</a>
+    <a href="#" class="github"><i class="fab fa-github"></i> GitHub</a>
+  </div>
+
+  <!-- разделитель -->
+  <div class="divider">или по почте</div>
+
+  <!-- форма -->
+  <form class="register-form" id="registerForm" novalidate>
+    <!-- имя -->
+    <div class="form-group">
+      <label for="fullname"><i class="fas fa-user"></i> Имя и фамилия</label>
+      <div class="input-wrap">
+        <i class="fas fa-user"></i>
+        <input type="text" id="fullname" placeholder="Анна Иванова" required>
+      </div>
+    </div>
+
+    <!-- email -->
+    <div class="form-group">
+      <label for="email"><i class="fas fa-envelope"></i> Электронная почта</label>
+      <div class="input-wrap">
+        <i class="fas fa-envelope"></i>
+        <input type="email" id="email" placeholder="anna@example.com" required>
+      </div>
+    </div>
+
+    <!-- пароль -->
+    <div class="form-group">
+      <label for="password"><i class="fas fa-lock"></i> Пароль</label>
+      <div class="input-wrap">
+        <i class="fas fa-lock"></i>
+        <input type="password" id="password" placeholder="Минимум 6 символов" minlength="6" required>
+        <button type="button" class="toggle-password" id="togglePassword" aria-label="Показать пароль">
+          <i class="fas fa-eye"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- чекбокс согласия -->
+    <div class="checkbox-group">
+      <input type="checkbox" id="agree" required>
+      <label for="agree">
+        Я согласен(на) с 
+        <a href="#">условиями использования</a> 
+        и 
+        <a href="#">политикой конфиденциальности</a>
+      </label>
+    </div>
+
+    <!-- сообщение об ошибке (скрыто) -->
+    <div class="form-message" id="formMessage">
+      <i class="fas fa-circle-exclamation"></i>
+      <span id="messageText">Пожалуйста, заполните все поля</span>
+    </div>
+
+    <!-- кнопка регистрации (ссылка) -->
+    <a href="#" class="submit-link" id="registerBtn">
+      <i class="fas fa-arrow-right-to-bracket" style="margin-right: 0.4rem;"></i> Зарегистрироваться
+    </a>
+  </form>
+
+  <!-- футер: уже есть аккаунт -->
+  <div class="register-footer">
+            Уже есть аккаунт? <a href="https://localhost:7165/Profile/Authorization">Войти</a>
+  </div>
+
+</div>
+
+
+<!-- подпись (для демонстрации) -->
+<div style="position: fixed; bottom: 12px; right: 16px; font-size: 0.7rem; color: #a0b2cc; background: rgba(255,255,255,0.7); padding: 4px 12px; border-radius: 30px; backdrop-filter: blur(4px); border: 1px solid #e6ecf5;">
+  <i class="fas fa-link"></i> ссылки вместо кнопок
+</div>
+
+</body>
+</html>

@@ -1,0 +1,312 @@
+﻿
+     /* ----- reset & base ----- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+      background: linear-gradient(135deg, #eef2f7 0%, #f8fafc 100%);
+      min-height: 100vh;
+      /*display: flex;*/
+      justify-content: center;
+      align-items: center;
+      padding: 1.5rem;
+    }
+
+    .register-wrapper {
+      max-width: 460px;
+      width: 100%;
+      background: #ffffff;
+      border-radius: 32px;
+      box-shadow: 0 20px 60px rgba(0, 20, 40, 0.08), 0 8px 24px rgba(0, 0, 0, 0.02);
+      padding: 2.5rem 2rem 2.2rem;
+      border: 1px solid rgba(255, 255, 255, 0.5);
+      transition: 0.2s;
+    }
+
+    /* ----- header ----- */
+    .register-header {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+
+    .register-header .logo-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 56px;
+      height: 56px;
+      background: #0b1a33;
+      border-radius: 18px;
+      color: white;
+      font-size: 1.8rem;
+      margin-bottom: 0.75rem;
+      box-shadow: 0 6px 14px rgba(11, 26, 51, 0.12);
+    }
+
+    .register-header h1 {
+      font-size: 1.65rem;
+      font-weight: 600;
+      color: #0b1a33;
+      letter-spacing: -0.02em;
+    }
+
+    .register-header p {
+      color: #5f6f8a;
+      font-size: 0.95rem;
+      margin-top: 0.25rem;
+    }
+
+    /* ----- social buttons (как ссылки) ----- */
+    .social-login {
+      display: flex;
+      gap: 0.75rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .social-login a {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.6rem 0.4rem;
+      border-radius: 40px;
+      border: 1px solid #e2e8f0;
+      background: #fafcff;
+      text-decoration: none;
+      color: #1d2b44;
+      font-size: 0.85rem;
+      font-weight: 500;
+      transition: all 0.15s ease;
+    }
+
+    .social-login a i {
+      font-size: 1.1rem;
+    }
+
+    .social-login a:hover {
+      background: #f0f4fe;
+      border-color: #b8cae0;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.02);
+    }
+
+    .social-login .google i { color: #ea4335; }
+    .social-login .github i { color: #24292f; }
+
+    /* ----- divider ----- */
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin: 1.2rem 0 1.5rem;
+      color: #8a9bb5;
+      font-size: 0.8rem;
+      font-weight: 450;
+    }
+
+    .divider::before,
+    .divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: #e2e8f0;
+    }
+
+    /* ----- form ----- */
+    .register-form {
+      display: flex;
+      flex-direction: column;
+      gap: 1.1rem;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+    }
+
+    .form-group label {
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: #1d2b44;
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .form-group label i {
+      color: #6f7f9a;
+      font-size: 0.8rem;
+      width: 1.1rem;
+    }
+
+    .form-group .input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .form-group input {
+      width: 100%;
+      padding: 0.7rem 1rem 0.7rem 2.6rem;
+      border: 1px solid #d9e0eb;
+      border-radius: 40px;
+      font-size: 0.95rem;
+      background: #fafcff;
+      transition: 0.15s ease;
+      outline: none;
+      color: #0b1a33;
+    }
+
+    .form-group input:focus {
+      border-color: #0b1a33;
+      background: #ffffff;
+      box-shadow: 0 0 0 3px rgba(11, 26, 51, 0.06);
+    }
+
+    .form-group .input-wrap i {
+      position: absolute;
+      left: 1rem;
+      color: #8a9bb5;
+      font-size: 0.95rem;
+      pointer-events: none;
+    }
+
+    /* пароль — иконка показа/скрытия */
+    .toggle-password {
+      position: absolute;
+      right: 1rem;
+      background: transparent;
+      border: none;
+      color: #8a9bb5;
+      cursor: pointer;
+      padding: 0.2rem;
+      font-size: 0.9rem;
+      transition: 0.15s;
+    }
+
+    .toggle-password:hover {
+      color: #0b1a33;
+    }
+
+    /* чекбокс согласия */
+    .checkbox-group {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.6rem;
+      margin-top: 0.2rem;
+    }
+
+    .checkbox-group input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      margin-top: 0.15rem;
+      accent-color: #0b1a33;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .checkbox-group label {
+      font-size: 0.85rem;
+      color: #3b4d66;
+      line-height: 1.4;
+    }
+
+    .checkbox-group label a {
+      color: #0b1a33;
+      font-weight: 500;
+      text-decoration: none;
+      border-bottom: 1px dotted #b0c2da;
+    }
+
+    .checkbox-group label a:hover {
+      border-bottom: 1px solid #0b1a33;
+    }
+
+    /* кнопка submit — ссылка */
+    .submit-link {
+      display: block;
+      width: 100%;
+      text-align: center;
+      padding: 0.8rem 1.2rem;
+      background: #0b1a33;
+      border: none;
+      border-radius: 40px;
+      color: white;
+      font-size: 1rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: 0.15s ease;
+      margin-top: 0.2rem;
+      box-shadow: 0 4px 12px rgba(11, 26, 51, 0.15);
+    }
+
+    .submit-link:hover {
+      background: #1a2f50;
+      transform: translateY(-1px);
+      box-shadow: 0 8px 20px rgba(11, 26, 51, 0.18);
+    }
+
+    .submit-link:active {
+      transform: translateY(0);
+      box-shadow: 0 4px 10px rgba(11, 26, 51, 0.12);
+    }
+
+    /* ----- footer (уже есть аккаунт) ----- */
+    .register-footer {
+      text-align: center;
+      margin-top: 1.8rem;
+      font-size: 0.9rem;
+      color: #4d5f7a;
+    }
+
+    .register-footer a {
+      color: #0b1a33;
+      font-weight: 600;
+      text-decoration: none;
+      border-bottom: 1px dotted #b0c2da;
+      transition: 0.1s;
+    }
+
+    .register-footer a:hover {
+      border-bottom: 1px solid #0b1a33;
+    }
+
+    /* ----- ошибка/сообщение (демо) ----- */
+    .form-message {
+      display: none;
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      border-radius: 30px;
+      padding: 0.6rem 1rem;
+      font-size: 0.85rem;
+      color: #991b1b;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .form-message i {
+      color: #b91c1c;
+    }
+
+    .form-message.show {
+      display: flex;
+    }
+
+    /* ----- адаптив ----- */
+    @media (max-width: 480px) {
+      .register-wrapper {
+        padding: 1.8rem 1.2rem;
+      }
+      .social-login {
+        flex-direction: column;
+      }
+      .register-header h1 {
+        font-size: 1.4rem;
+      }
+    }
+
