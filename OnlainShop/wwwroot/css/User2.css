@@ -1,0 +1,406 @@
+﻿/* ===== UserCard.css — в стиле корзины ===== */
+
+/* Базовые сбросы и шрифт */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+    background: #f4f6fa;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+/* ===== КАРТОЧКА ПОЛЬЗОВАТЕЛЯ (как .cart) ===== */
+.user-card {
+    max-width: 960px;
+    width: 100%;
+    background: #ffffff;
+    border-radius: 28px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08), 0 6px 12px rgba(0, 0, 0, 0.05);
+    padding: 30px 28px;
+    transition: all 0.2s ease;
+}
+
+/* ===== ЗАГОЛОВОК (как .cart-title) ===== */
+.user-header {
+    font-size: 24px;
+    font-weight: 600;
+    color: #0b1a33;
+    letter-spacing: -0.3px;
+    margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+    .user-header .title {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+        .user-header .title .icon {
+            font-size: 28px;
+        }
+
+    .user-header .user-id {
+        background: #eef2f7;
+        padding: 4px 16px;
+        border-radius: 40px;
+        font-size: 15px;
+        font-weight: 500;
+        color: #1f3a6b;
+    }
+
+/* ===== ТЕЛО КАРТОЧКИ ===== */
+.user-body {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+/* ===== АВАТАР + ИМЯ/ФАМИЛИЯ (как .cart-item) ===== */
+.user-avatar-row {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    background: #f9fbfd;
+    padding: 16px 18px;
+    border-radius: 18px;
+    border: 1px solid #eaedf2;
+    transition: background 0.15s, border-color 0.15s;
+}
+
+    .user-avatar-row:hover {
+        background: #f2f5fa;
+        border-color: #d6dfe9;
+    }
+
+.user-avatar {
+    flex-shrink: 0;
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background: #1f3a6b;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 32px;
+    font-weight: 700;
+    color: #ffffff;
+    box-shadow: 0 4px 12px rgba(31, 58, 107, 0.20);
+}
+
+.user-names {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+    .user-names .name {
+        font-size: 20px;
+        font-weight: 600;
+        color: #0f1e3a;
+    }
+
+    .user-names .surname {
+        font-size: 16px;
+        font-weight: 400;
+        color: #64748b;
+    }
+
+/* ===== СПИСОК ДАННЫХ (как .cart-items) ===== */
+.user-info {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+/* ===== СТРОКА ДАННЫХ (как .cart-item) ===== */
+.info-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    background: #f9fbfd;
+    padding: 12px 16px;
+    border-radius: 18px;
+    border: 1px solid #eaedf2;
+    transition: background 0.15s, border-color 0.15s;
+}
+
+    .info-row:hover {
+        background: #f2f5fa;
+        border-color: #d6dfe9;
+    }
+
+    .info-row .icon {
+        font-size: 18px;
+        width: 32px;
+        text-align: center;
+        flex-shrink: 0;
+    }
+
+    .info-row .label {
+        font-size: 13px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.3px;
+        color: #64748b;
+        min-width: 60px;
+        flex-shrink: 0;
+    }
+
+    .info-row .value {
+        flex: 1;
+        font-size: 16px;
+        font-weight: 500;
+        color: #0f1e3a;
+        word-break: break-all;
+    }
+
+        .info-row .value.email {
+            color: #1f3a6b;
+        }
+
+        .info-row .value.password {
+            color: #64748b;
+            font-family: 'Courier New', monospace;
+            letter-spacing: 1px;
+        }
+
+/* ===== СТАТИСТИКА (как .cart-summary) ===== */
+.user-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    background: #f2f6fc;
+    padding: 18px 24px;
+    border-radius: 20px;
+    border: 1px solid #dce4ef;
+}
+
+.stat-item {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 8px 12px;
+}
+
+    .stat-item .number {
+        font-size: 24px;
+        font-weight: 700;
+        color: #0b1a33;
+    }
+
+    .stat-item .stat-label {
+        font-size: 15px;
+        font-weight: 450;
+        color: #2d3f62;
+    }
+
+    .stat-item.basket .number {
+        color: #1f3a6b;
+    }
+
+    .stat-item.orders .number {
+        color: #1f3a6b;
+    }
+
+/* ===== ГЛОБАЛЬНЫЕ КНОПКИ (как .cart-global-actions) ===== */
+.user-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 14px;
+    margin-top: 8px;
+    padding-top: 16px;
+    border-top: 1px solid #e2e8f0;
+}
+
+/* ===== КНОПКИ (полностью из вашего стиля) ===== */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 12px 32px;
+    border-radius: 60px;
+    font-size: 16px;
+    font-weight: 600;
+    border: none;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-decoration: none;
+    letter-spacing: 0.3px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.02);
+}
+
+.btn-primary {
+    background: #1f3a6b;
+    color: white;
+    box-shadow: 0 6px 16px rgba(31, 58, 107, 0.20);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+    .btn-primary:hover {
+        background: #142c54;
+        transform: translateY(-2px);
+        box-shadow: 0 10px 24px rgba(31, 58, 107, 0.28);
+    }
+
+    .btn-primary:active {
+        transform: scale(0.97);
+        box-shadow: 0 4px 12px rgba(31, 58, 107, 0.18);
+    }
+
+.btn-outline {
+    background: #f6f8fc;
+    color: #1f3a6b;
+    border: 1px solid #d0d9e8;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.02);
+}
+
+    .btn-outline:hover {
+        background: #eef3fa;
+        border-color: #a8b8cf;
+        transform: translateY(-2px);
+        box-shadow: 0 8px 18px rgba(0, 0, 0, 0.04);
+    }
+
+    .btn-outline:active {
+        transform: scale(0.97);
+        background: #e2eaf5;
+    }
+
+.btn-success {
+    background: #1f3a6b;
+    color: white;
+    box-shadow: 0 6px 16px rgba(31, 58, 107, 0.20);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+    .btn-success:hover {
+        background: #142c54;
+        transform: translateY(-2px);
+        box-shadow: 0 10px 24px rgba(31, 58, 107, 0.28);
+    }
+
+    .btn-success:active {
+        transform: scale(0.97);
+    }
+
+/* ===== АДАПТИВ (как в корзине) ===== */
+@media (max-width: 650px) {
+    .user-card {
+        padding: 20px 14px;
+    }
+
+    .user-header {
+        font-size: 20px;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+    }
+
+    .user-avatar-row {
+        flex-wrap: wrap;
+        gap: 12px;
+        padding: 14px;
+    }
+
+    .user-avatar {
+        width: 64px;
+        height: 64px;
+        font-size: 26px;
+    }
+
+    .user-names .name {
+        font-size: 17px;
+    }
+
+    .user-names .surname {
+        font-size: 14px;
+    }
+
+    .info-row {
+        padding: 10px 12px;
+        flex-wrap: wrap;
+        gap: 6px;
+    }
+
+        .info-row .label {
+            min-width: 50px;
+            font-size: 11px;
+        }
+
+        .info-row .value {
+            font-size: 14px;
+        }
+
+    .user-stats {
+        grid-template-columns: 1fr 1fr;
+        padding: 14px 16px;
+        gap: 8px;
+    }
+
+    .stat-item .number {
+        font-size: 20px;
+    }
+
+    .stat-item .stat-label {
+        font-size: 13px;
+    }
+
+    .user-actions {
+        justify-content: center;
+    }
+
+    .btn {
+        padding: 11px 24px;
+        font-size: 15px;
+        flex: 1 1 auto;
+        min-width: 140px;
+    }
+}
+
+@media (max-width: 400px) {
+    .btn {
+        min-width: 100%;
+    }
+
+    .user-stats {
+        grid-template-columns: 1fr;
+        gap: 6px;
+    }
+
+    .stat-item {
+        justify-content: center;
+        padding: 6px 8px;
+    }
+
+    .user-avatar {
+        width: 56px;
+        height: 56px;
+        font-size: 22px;
+    }
+
+    .info-row .label {
+        min-width: 40px;
+        font-size: 10px;
+    }
+
+    .info-row .value {
+        font-size: 13px;
+    }
+}

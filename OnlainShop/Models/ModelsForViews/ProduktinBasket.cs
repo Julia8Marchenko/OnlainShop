@@ -2,10 +2,10 @@
 
 namespace OnlainShop.Models.ModelsForViews
 {
-    public class ProduktinBasket
+    public class ProduktinFavourites
     {
 
-        public ProduktinBasket(Product product)
+        public ProduktinFavourites(Product product)
         {
             Product = product;
             Count = 1;

@@ -10,21 +10,21 @@ namespace OnlainShop.Controllers
         {
             var user = UsersRepos.Users.FirstOrDefault(user => user.Id == Id);
 
-            var basked = user.Basket;
-
+            var basked = user.Favourites;
+             
             return View(basked);
         }
         public IActionResult Delete(int userId, int number)
         {
             var user = UsersRepos.Users.FirstOrDefault(user => user.Id == userId);
-            var basked = user.Basket;
+            var basked = user.Favourites;
             basked.Products.RemoveAt(number);
             return RedirectToAction("Index", new { Id = userId });
         }
         public IActionResult Clear(int userId)
         {
             var user = UsersRepos.Users.FirstOrDefault(user => user.Id == userId);
-            var basked = user.Basket;
+            var basked = user.Favourites;
             basked.Products.Clear();
             return RedirectToAction("Index", new { Id = userId });
         }
@@ -32,7 +32,7 @@ namespace OnlainShop.Controllers
         public IActionResult Lover(int userId, int id)
         {
             var user = UsersRepos.Users.FirstOrDefault(user => user.Id == userId);
-            var basked = user.Basket;
+            var basked = user.Favourites;
             var basketProdukt = basked.Products.FirstOrDefault(pr => pr.Product.Id == id);
             if (basketProdukt != null)
             {
@@ -49,7 +49,7 @@ namespace OnlainShop.Controllers
         public IActionResult Upper(int userId, int id)
         {
             var user = UsersRepos.Users.FirstOrDefault(user => user.Id == userId);
-            var basked = user.Basket;
+            var basked = user.Favourites;
             var basketProdukt = basked.Products.FirstOrDefault(pr => pr.Product.Id == id);
             if (basketProdukt != null)
             {

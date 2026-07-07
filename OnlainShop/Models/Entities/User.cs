@@ -13,7 +13,7 @@
             Email = email;
             Password = password;
             Surname = surname;
-            Basket = new Basket(this);
+            Favourites = new Basket(this);
             Adress = adress;
             Orders = new List<Order>();
         }
@@ -23,7 +23,7 @@
         public string Email { get; set; }
         public string Password { get; set; }
         public string Surname { get; set; }
-        public Basket Basket { get; set; }
+        public Basket Favourites { get; set; }
 
         public string Adress { get; set; }
 

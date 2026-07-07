@@ -1,0 +1,186 @@
+﻿/* Общие стили для карточек товаров (как в корзине) */
+.favorites-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+    font-family: Arial, sans-serif;
+}
+
+.favorites-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid #eee;
+    padding-bottom: 15px;
+    margin-bottom: 30px;
+}
+
+    .favorites-header h1 {
+        font-size: 28px;
+        font-weight: 700;
+        color: #333;
+    }
+
+.favorites-count {
+    font-size: 16px;
+    color: #666;
+}
+
+/* Карточка товара (аналогично корзине) */
+.favorite-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 0;
+    border-bottom: 1px solid #f0f0f0;
+    gap: 20px;
+}
+
+.favorite-item-info {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex: 1;
+}
+
+.favorite-item-image {
+    width: 80px;
+    height: 80px;
+    background: #f5f5f5;
+    border-radius: 8px;
+    flex-shrink: 0;
+}
+
+.favorite-item-details {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.favorite-item-title {
+    font-size: 18px;
+    font-weight: 600;
+    color: #222;
+}
+
+.favorite-item-description {
+    font-size: 14px;
+    color: #888;
+}
+
+.favorite-item-price {
+    font-size: 20px;
+    font-weight: 700;
+    color: #e74c3c;
+}
+
+.favorite-item-actions {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+/* Кнопки (аналогично корзине) */
+.btn {
+    padding: 10px 25px;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.btn-buy {
+    background: #2ecc71;
+    color: white;
+}
+
+    .btn-buy:hover {
+        background: #27ae60;
+    }
+
+.btn-clear {
+    background: #e74c3c;
+    color: white;
+}
+
+    .btn-clear:hover {
+        background: #c0392b;
+    }
+
+.btn-delete {
+    background: none;
+    border: none;
+    color: #e74c3c;
+    font-size: 14px;
+    cursor: pointer;
+    padding: 5px 10px;
+}
+
+    .btn-delete:hover {
+        text-decoration: underline;
+    }
+
+/* Нижняя панель (без итогов) — как в корзине, но без блока сумм */
+.favorites-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 2px solid #eee;
+}
+
+.favorites-actions {
+    display: flex;
+    gap: 15px;
+}
+
+/* Навигация (как в корзине) */
+.navigation {
+    margin-top: 40px;
+    padding-top: 20px;
+    border-top: 1px solid #eee;
+    display: flex;
+    gap: 30px;
+}
+
+    .navigation a {
+        color: #333;
+        text-decoration: none;
+        font-size: 16px;
+    }
+
+        .navigation a:hover {
+            color: #2ecc71;
+        }
+
+/* Адаптивность */
+@media (max-width: 768px) {
+    .favorite-item {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+    }
+
+    .favorite-item-info {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .favorites-footer {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .favorites-actions {
+        width: 100%;
+        flex-direction: column;
+    }
+
+    .btn {
+        width: 100%;
+        text-align: center;
+    }
+}

@@ -20,7 +20,7 @@ namespace OnlainShop.Controllers
         {
             Product Product = ProductPepos.ProductList.FirstOrDefault(x => x.Id == idprod);
             var user = UsersRepos.Users.FirstOrDefault(user => user.Id == id);
-            var basket = user.Basket;
+            var basket = user.Favourites;
             basket.AddProduct(Product);
             return RedirectToAction("Index");
 

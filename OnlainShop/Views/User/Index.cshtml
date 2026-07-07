@@ -1,0 +1,69 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Карточка пользователя</title>
+    <link rel="stylesheet" href="~/css/User2.css">
+</head>
+<body>
+    <div class="user-card">
+        <div class="user-header">
+            <div class="title">
+                <span class="icon">👤</span>
+                Профиль пользователя
+            </div>
+            <span class="user-id">🆔 ID: 1</span>
+        </div>
+
+        <div class="user-body">
+            <!-- Аватар -->
+            <div class="user-avatar-row">
+                <div class="user-avatar">JD</div>
+                <div class="user-names">
+                    <div class="name">John</div>
+                    <div class="surname">Doe</div>
+                </div>
+            </div>
+
+            <!-- Данные -->
+            <div class="user-info">
+                <div class="info-row">
+                    <span class="icon">📧</span>
+                    <span class="label">Email</span>
+                    <span class="value email">john.doe@example.com</span>
+                </div>
+                <div class="info-row">
+                    <span class="icon">🔒</span>
+                    <span class="label">Пароль</span>
+                    <span class="value password">••••••••</span>
+                </div>
+                <div class="info-row">
+                    <span class="icon">📍</span>
+                    <span class="label">Адрес</span>
+                    <span class="value">123 Main St, NY 10001</span>
+                </div>
+            </div>
+
+            <!-- Статистика -->
+            <div class="user-stats">
+                <div class="stat-item basket">
+                    <span class="number">🛒 3</span>                  
+                    <span class="stat-label">Товаров в корзине</span>
+                </div>
+                <div class="stat-item orders">
+                    <span class="number">📦 5</span>
+                    <span class="stat-label">Заказов</span>
+                </div>
+            </div>
+
+            <!-- Кнопки -->
+            <div class="user-actions">
+                <a href="#" class="btn btn-primary">✏️ Редактировать</a>
+                <a href="https://localhost:7165/Profile/index" class="btn btn-outline">📋 Выход в Профиль</a>
+                <a href="https://localhost:7165/basket/index" class="btn btn-success">🛍️ Корзина</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

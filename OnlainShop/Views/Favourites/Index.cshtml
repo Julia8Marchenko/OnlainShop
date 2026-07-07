@@ -1,0 +1,50 @@
+﻿@using OnlainShop.Models.Entities
+@model Basket
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Корзина товаров</title>
+    <!-- Подключаем отдельный CSS-файл -->
+    <link rel="stylesheet" href="~/css/Favourites.css">
+</head>
+
+
+<body>
+    <div class="favorites-container">
+    <!-- Шапка -->
+    <div class="favorites-header">
+        <h1>Избранное</h1>
+        <span class="favorites-count">1 товара</span>
+    </div>
+
+    <!-- Товар -->
+    <div class="favorite-item">
+        <div class="favorite-item-info">
+            <div class="favorite-item-image"></div>
+            <div class="favorite-item-details">
+                <span class="favorite-item-title">Product</span>
+                <span class="favorite-item-description">Product</span>
+                    <span class="favorite-item-price">@Model.Price ₽ за шт.</span>
+            </div>
+        </div>
+        <div class="favorite-item-actions">
+            <button class="btn btn-buy">Купить</button>
+            <button class="btn-delete">Удалить</button>
+        </div>
+    </div>
+
+    <!-- Нижняя панель (без итогов) -->
+    <div class="favorites-footer">
+        <div class="favorites-actions">
+            <button class="btn btn-clear">Очистить Избранное</button>
+        </div>
+    </div>
+
+   </div>
+</body>
+
+   
+</html>

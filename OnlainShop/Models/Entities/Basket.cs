@@ -4,7 +4,7 @@
     {
         public int Id { get; set; }
         public User User { get; set; }
-        public List<ModelsForViews.ProduktinBasket> Products { get; } = new List<ModelsForViews.ProduktinBasket>();
+        public List<ModelsForViews.ProduktinFavourites> Products { get; } = new List<ModelsForViews.ProduktinFavourites>();
         public int Count { get { return Products.Count; } }
         public double Price { get { return Products.Sum(i => i.Price); } }
         static int CountId = 0;
@@ -24,7 +24,7 @@
             }
             else
             {
-                Products.Add(new ModelsForViews.ProduktinBasket(product));
+                Products.Add(new ModelsForViews.ProduktinFavourites(product));
             }
         }
     }
